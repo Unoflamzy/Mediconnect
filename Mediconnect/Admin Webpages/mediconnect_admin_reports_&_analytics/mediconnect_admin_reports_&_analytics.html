@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediConnect Admin Reports &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#144bb8",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "chart-teal": "#2dd4bf",
+                        "chart-navy": "#1e3a8a",
+                        "chart-blue": "#60a5fa",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111318] dark:text-gray-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 flex flex-col bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800">
+<div class="p-6 flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">medical_services</span>
+</div>
+<h1 class="text-xl font-extrabold tracking-tight text-[#111318] dark:text-white leading-none">MediConnect</h1>
+</div>
+<p class="text-[#636f88] dark:text-gray-400 text-xs font-medium ml-11 uppercase tracking-widest">Admin Panel</p>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-semibold">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-symbols-outlined">stethoscope</span>
+<span class="text-sm font-semibold">Consultations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined font-bold" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="text-sm font-bold">Reports &amp; Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-sm font-semibold">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors mt-8" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-semibold">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-gray-200 dark:border-gray-800">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center" data-alt="User profile avatar circle image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFUz86wMrkYUoDjkTCl4jfQ3TdI-WsCTEjBnmjmxwKv-j8B1yMTiBMl2hk101XLmiHtC-tMLZk639E1BoNzmMbj6roskGKjckk-6dCfzO8pHjvVamYOYEoM6TUggI3A8OJJMpJlP3I19lXMpa6N8we97oN_1kHowCwpiS3rY7TQn49dgi0o9ZbhkAA6N4bGAes6-CnSdqaEqdN1DgfdFi8rH9daN-sprNKIo43cK2C0A4iiB_bWaWLNY0p9ZQlOnLCcAmxibHDnxQ");'></div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold text-gray-900 dark:text-white truncate">Dr. Sarah Connor</p>
+<p class="text-xs text-gray-500 truncate">System Administrator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+<!-- Top Nav -->
+<header class="sticky top-0 z-10 flex items-center justify-between px-8 py-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 text-sm bg-gray-100 dark:bg-gray-800 border-none rounded-lg focus:ring-2 focus:ring-primary dark:text-white" placeholder="Search analytics or records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 transition-colors">
+<span class="material-symbols-outlined text-lg">add_chart</span>
+<span>Generate New Report</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<div class="p-8 max-w-[1200px] mx-auto space-y-6">
+<!-- Page Heading -->
+<div>
+<h2 class="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Reports &amp; Analytics</h2>
+<p class="text-[#636f88] dark:text-gray-400 mt-1">Real-time health metrics and system performance overview.</p>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-3 bg-white dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-gray-100 dark:bg-gray-800 rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-primary text-lg">calendar_month</span>
+<span class="text-sm font-semibold text-gray-700 dark:text-gray-300">Oct 01, 2023 - Oct 31, 2023</span>
+<span class="material-symbols-outlined text-gray-400 text-lg">expand_more</span>
+</div>
+<div class="h-6 w-px bg-gray-200 dark:bg-gray-700 mx-2"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-300">
+                    Role: All Roles <span class="material-symbols-outlined text-gray-400 text-lg">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-semibold text-gray-700 dark:text-gray-300">
+                    Report Type: Consultations <span class="material-symbols-outlined text-gray-400 text-lg">expand_more</span>
+</button>
+<div class="flex-1"></div>
+<button class="flex items-center gap-2 text-primary font-bold text-sm px-3 hover:underline">
+                    Clear Filters
+                </button>
+</div>
+<!-- KPI Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- KPI 1 -->
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Consultations</span>
+<span class="text-xs font-bold text-green-500 bg-green-50 dark:bg-green-500/10 px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> 12%
+                        </span>
+</div>
+<div class="flex items-end justify-between">
+<p class="text-3xl font-black text-gray-900 dark:text-white">1,284</p>
+<!-- Sparkline placeholder -->
+<div class="h-10 w-24 flex items-end gap-1">
+<div class="w-2 h-4 bg-primary/20 rounded-t-sm"></div>
+<div class="w-2 h-6 bg-primary/20 rounded-t-sm"></div>
+<div class="w-2 h-5 bg-primary/20 rounded-t-sm"></div>
+<div class="w-2 h-8 bg-primary/40 rounded-t-sm"></div>
+<div class="w-2 h-7 bg-primary/40 rounded-t-sm"></div>
+<div class="w-2 h-10 bg-primary rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Active Users</span>
+<span class="text-xs font-bold text-blue-500 bg-blue-50 dark:bg-blue-500/10 px-2 py-0.5 rounded">Active Now</span>
+</div>
+<div class="flex items-end justify-between">
+<p class="text-3xl font-black text-gray-900 dark:text-white">458</p>
+<div class="h-10 w-24 flex items-end gap-1">
+<div class="w-2 h-8 bg-chart-teal/20 rounded-t-sm"></div>
+<div class="w-2 h-7 bg-chart-teal/20 rounded-t-sm"></div>
+<div class="w-2 h-9 bg-chart-teal/40 rounded-t-sm"></div>
+<div class="w-2 h-6 bg-chart-teal/40 rounded-t-sm"></div>
+<div class="w-2 h-10 bg-chart-teal/60 rounded-t-sm"></div>
+<div class="w-2 h-9 bg-chart-teal rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Monthly Revenue</span>
+<span class="text-xs font-bold text-red-500 bg-red-50 dark:bg-red-500/10 px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span> 2%
+                        </span>
+</div>
+<div class="flex items-end justify-between">
+<p class="text-3xl font-black text-gray-900 dark:text-white">$82,450</p>
+<div class="h-10 w-24 flex items-end gap-1">
+<div class="w-2 h-10 bg-chart-blue/20 rounded-t-sm"></div>
+<div class="w-2 h-9 bg-chart-blue/20 rounded-t-sm"></div>
+<div class="w-2 h-8 bg-chart-blue/40 rounded-t-sm"></div>
+<div class="w-2 h-7 bg-chart-blue/40 rounded-t-sm"></div>
+<div class="w-2 h-6 bg-chart-blue/60 rounded-t-sm"></div>
+<div class="w-2 h-5 bg-chart-blue rounded-t-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Line Chart: Consultation Trends -->
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-bold text-lg text-gray-900 dark:text-white">Consultation Trends</h3>
+<p class="text-sm text-gray-500">Daily appointments vs cancellations</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400">Completed</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-chart-teal"></span>
+<span class="text-xs font-medium text-gray-600 dark:text-gray-400">Cancelled</span>
+</div>
+</div>
+</div>
+<!-- Chart Placeholder Visual -->
+<div class="h-64 relative flex items-end justify-between px-2">
+<div class="absolute inset-0 flex flex-col justify-between py-2 border-l border-b border-gray-100 dark:border-gray-800">
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+<div class="w-full h-px bg-gray-100 dark:bg-gray-800"></div>
+</div>
+<!-- Abstract Wave / Line Visualization with SVG -->
+<svg class="absolute inset-0 w-full h-full p-2 overflow-visible" preserveaspectratio="none" viewbox="0 0 400 200">
+<path d="M0,180 Q50,140 100,160 T200,80 T300,120 T400,40" fill="none" stroke="#144bb8" stroke-linecap="round" stroke-width="3"></path>
+<path d="M0,195 Q50,185 100,190 T200,160 T300,180 T400,150" fill="none" stroke="#2dd4bf" stroke-dasharray="4" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<div class="w-full flex justify-between absolute -bottom-6 text-[10px] text-gray-400 font-bold px-2">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart: Patient Activity -->
+<div class="bg-white dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-bold text-lg text-gray-900 dark:text-white">Patient Activity</h3>
+<p class="text-sm text-gray-500">Distribution by department</p>
+</div>
+<button class="text-gray-400"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<!-- Bar Chart Visual -->
+<div class="h-64 flex items-end justify-around gap-4 px-4 border-b border-gray-100 dark:border-gray-800">
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-lg relative group">
+<div class="absolute inset-0 bg-primary rounded-t-lg h-[70%] mt-auto"></div>
+<div class="h-32 w-full"></div>
+</div>
+<span class="text-[10px] font-bold text-gray-400 uppercase">G.P.</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-chart-teal/20 rounded-t-lg relative">
+<div class="absolute inset-0 bg-chart-teal rounded-t-lg h-[45%] mt-auto"></div>
+<div class="h-32 w-full"></div>
+</div>
+<span class="text-[10px] font-bold text-gray-400 uppercase">Cardio</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-chart-blue/20 rounded-t-lg relative">
+<div class="absolute inset-0 bg-chart-blue rounded-t-lg h-[85%] mt-auto"></div>
+<div class="h-32 w-full"></div>
+</div>
+<span class="text-[10px] font-bold text-gray-400 uppercase">Pedia</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-gray-200 dark:bg-gray-700 rounded-t-lg relative">
+<div class="absolute inset-0 bg-gray-400 rounded-t-lg h-[30%] mt-auto"></div>
+<div class="h-32 w-full"></div>
+</div>
+<span class="text-[10px] font-bold text-gray-400 uppercase">Other</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Reports Table -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+<h3 class="font-bold text-lg text-gray-900 dark:text-white">Recent Reports</h3>
+<div class="flex gap-2">
+<button class="text-sm font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">View All</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-gray-50 dark:bg-gray-800/50 text-gray-500 uppercase text-[11px] font-bold tracking-wider">
+<th class="px-6 py-3">Report Name</th>
+<th class="px-6 py-3">Type</th>
+<th class="px-6 py-3">Generated Date</th>
+<th class="px-6 py-3">Status</th>
+<th class="px-6 py-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-gray-800 text-sm">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+<td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">Monthly Revenue Audit - Oct 23</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-400">Financial</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-400">Oct 28, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700 dark:bg-green-700/20 dark:text-green-400">Ready</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-gray-400 hover:text-primary transition-colors border border-gray-200 dark:border-gray-700 rounded-md">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="p-1.5 text-gray-400 hover:text-primary transition-colors border border-gray-200 dark:border-gray-700 rounded-md">
+<span class="material-symbols-outlined text-lg">csv</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+<td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">Patient Satisfaction Survey Summary</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-400">Activity</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-400">Oct 27, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700 dark:bg-green-700/20 dark:text-green-400">Ready</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 text-gray-400 hover:text-primary transition-colors border border-gray-200 dark:border-gray-700 rounded-md">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="p-1.5 text-gray-400 hover:text-primary transition-colors border border-gray-200 dark:border-gray-700 rounded-md">
+<span class="material-symbols-outlined text-lg">csv</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
+<td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">Weekly Clinician Performance Index</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-400">Personnel</td>
+<td class="px-6 py-4 text-gray-600 dark:text-gray-400">Oct 26, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-700/20 dark:text-blue-400">Processing</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-1.5 opacity-50 cursor-not-allowed border border-gray-200 dark:border-gray-700 rounded-md">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="p-1.5 opacity-50 cursor-not-allowed border border-gray-200 dark:border-gray-700 rounded-md">
+<span class="material-symbols-outlined text-lg">csv</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

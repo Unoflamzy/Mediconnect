@@ -1,0 +1,39 @@
+/* Base Font and Material Symbols Settings */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.fill {
+    font-variation-settings: 'FILL' 1;
+}
+
+/* Background Images */
+.doc-bg {
+    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJoUb0T2obN2JUV4j1SkH8l3AG4Um5fxFSMpKRzF3ERfNA63gLv9y29CweY3x90FmWicnU0HsYurmk8Lm5jhw-jfM1RCftBBJpbCalTeD7TCXt0dvzu-fjiPUPeLeZOeX4a8Fan91vYTgeJLZQiXmbp7mtSk9lMzrzVUDfJlDnstrMABgIMIK12F2nHTQzjM1YwYyVUxSxdANZNQz6C7xazyIC_iIpRSoybJShPei67P2kEmsqy2S-ear57DiE8KMAL_ZAdLglcKM');
+}
+
+.patient-bg {
+    background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaYloVYDwAV3UQ_uD6uuS1Um3GK_cCQDt8RIXog8PFg3k_BOgMIKJezN8Aq6ZgEjF_QPIxU80Jj2GseaKFDNWlqk_qG_2joaxXWHKmxWgnuPL0NmUPuQjtId_J6pMvd4MNcyDI1K2awFguZ2B4tGBikELuGF1SOc19G5jVDIhDOfMZkRSdWuL1Ec7Xg5tYpT-F1DyyDlQzii5Md36wOqm35Qc-D91PuPFBqVjmcBh3IUsf6ec4YQwC1Oqe2P2uelN31y_jArPpars');
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #233f48;
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #325a67;
+}

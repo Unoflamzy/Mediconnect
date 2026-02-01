@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediConnect Patient Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 transition-colors duration-200">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shrink-0">
+<div class="p-6 flex flex-col h-full">
+<!-- Brand -->
+<div class="flex items-center gap-3 mb-10">
+<div class="bg-primary p-2 rounded-lg text-white">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[#0d141b] dark:text-white text-lg font-bold leading-none">MediConnect</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Patient Portal</p>
+</div>
+</div>
+<!-- Nav Items -->
+<nav class="flex flex-col gap-1 grow">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary" href="/Patients Webpages/mediconnect_patient_dashboard/">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="/Patients Webpages/mediconnect_appointment_management/mediconnect_appointment_management.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm font-medium">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="/Patients Webpages/mediconnect_virtual_consultation/mediconnect_virtual_consultation.html">
+<span class="material-symbols-outlined">stethoscope</span>
+<span class="text-sm font-medium">Consultations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="/Patients Webpages/mediconnect_medical_history/mediconnect_medical_history.html">
+<span class="material-symbols-outlined">history</span>
+<span class="text-sm font-medium">Medical History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="/Patients Webpages/mediconnect_lab_results/mediconnect_lab_results.html">
+<span class="material-symbols-outlined">biotech</span>
+<span class="text-sm font-medium">Lab Results</span>
+</a>
+</nav>
+<!-- Footer Nav -->
+<div class="flex flex-col gap-1 mt-auto pt-6 border-t border-slate-100 dark:border-slate-800">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="/Patients Webpages/mediconnect_settings/mediconnect_settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" href="/Patients Webpages/mediconnect_help_support/mediconnect_help_support.html">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="text-sm font-medium">Help &amp; Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- Top Header -->
+<header class="flex items-center justify-between px-8 py-4 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-primary focus:border-primary" placeholder="Search medical records, doctors..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-2">
+<button class="relative p-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-500 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 text-slate-500 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+<div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-6">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-slate-900 dark:text-white leading-none">Alex Thompson</p>
+<p class="text-xs text-slate-500 font-medium">Patient ID: #MC-2940</p>
+</div>
+<div class="size-10 rounded-full bg-cover bg-center border-2 border-primary/20" data-alt="Patient profile avatar of Alex Thompson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzJP3GYvFXxQCtFTajko24wI8n1gMVATNj2F_GUED5sxoxd2tz79Uue6tXGQ-bC1y1IDHRyMwemZqjY7qa516pjFqkvmGH6s44aDzeaCjjuVBQJORmQvc8rakjaU9bAx8yKULUORd1cB5729nVx7XTOUsibuh9YcO3ih57ysuwxzVWniSeYKTKVDIzJuKiUAPCMglZ0Bxppi__m1iNeTTwuJCpjT_Bweo8x2iwz9aMwWJBsbSiEjJulzvC_7Q2QMJKauR5Mo5cKg0");'></div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 space-y-8">
+<!-- Welcome Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="space-y-1">
+<h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">Welcome back, Alex</h2>
+<p class="text-slate-500 dark:text-slate-400">You have 2 telemedicine appointments scheduled for today.</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white font-bold py-2.5 px-6 rounded-lg transition-colors flex items-center gap-2 text-sm shadow-sm">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                        Book Appointment
+                    </button>
+</div>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left: Upcoming Appointments & History -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Upcoming Appointments Section -->
+<section>
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Upcoming Appointments</h3>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Card 1 -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start gap-4 mb-4">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0" data-alt="Dr. Sarah Smith profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxIC3o6vHrwcAbQ9Uts5pA4W8UDWfro4ID8Zf2YDp3IEeC3D2lQu9KpqVyJUvmbyxoT_D2acL7QnjNlm3edIRpKhB0obcyt_LAzKoBszsRK_mN_y-dSh5C7SYzxTlMrOf7G4TmUr7KQQhV1J7yQ-NYNWOm-MDF10I2QsdI_OqHW6YmHQJEdTgWayvw6cXElCcxylPHYyXj9Ze7fqwELgaYJ76ZJBIZ2zvueX0N9E6cjzTzMn9nYr6_Zv2ik8j62QvNXg9-ZRn6BFw");'></div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-white leading-tight">Dr. Sarah Smith</p>
+<p class="text-slate-500 text-xs font-medium">General Physician</p>
+</div>
+<div class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Today</div>
+</div>
+<div class="flex items-center gap-4 mb-5 text-slate-600 dark:text-slate-400 text-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">calendar_month</span>
+<span>Oct 24, 2023</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>10:30 AM</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white font-bold py-2 rounded-lg hover:bg-primary/90 flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined">video_camera_front</span>
+                                        Join Call
+                                    </button>
+</div>
+<!-- Card 2 -->
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-start gap-4 mb-4">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0" data-alt="Dr. Michael Chen profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByY1KVBL00xwHPWWxQtX1hVT0LNDZXmPSz2-HqBjcf3BhAiZhKJtoYduiD5uh9RfYYdP2QhEzTd61z6g1uOK_9BlVefPTJr8xTVEM-bXDPCk6cVy_98hSzhXb_YjagToBPx4SR1wiSheiIu-KBgfXfoSLsHX8dtahIXWdS7OaaUk4ooL2NO9EkE6OcLCBHCaoRZLITBEBx8TY-Ae3GK5uigvo9cOGp3P7nRLLHvgMJABIqHdzC-OSceNLGfZMejMVcGuoER4JeWKI");'></div>
+<div class="flex-1">
+<p class="font-bold text-slate-900 dark:text-white leading-tight">Dr. Michael Chen</p>
+<p class="text-slate-500 text-xs font-medium">Cardiologist</p>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Tomorrow</div>
+</div>
+<div class="flex items-center gap-4 mb-5 text-slate-600 dark:text-slate-400 text-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">calendar_month</span>
+<span>Oct 25, 2023</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base">schedule</span>
+<span>02:15 PM</span>
+</div>
+</div>
+<button class="w-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold py-2 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined">info</span>
+                                        Details
+                                    </button>
+</div>
+</div>
+</section>
+<!-- Consultation History -->
+<section>
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Consultation History</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase text-[10px] font-bold tracking-wider">
+<tr>
+<th class="px-6 py-4">Doctor</th>
+<th class="px-6 py-4">Specialization</th>
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-white">Dr. Emily Blunt</td>
+<td class="px-6 py-4 text-slate-500">Dermatologist</td>
+<td class="px-6 py-4 text-slate-500">Oct 12, 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold hover:underline">Summary</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-white">Dr. Robert Vance</td>
+<td class="px-6 py-4 text-slate-500">Orthopedic</td>
+<td class="px-6 py-4 text-slate-500">Sep 28, 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold hover:underline">Summary</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-white">Dr. Sarah Smith</td>
+<td class="px-6 py-4 text-slate-500">General Physician</td>
+<td class="px-6 py-4 text-slate-500">Sep 15, 2023</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary font-bold hover:underline">Summary</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column: Lab Results & Notifications -->
+<div class="space-y-8">
+<!-- Lab Results Section -->
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 px-1">Lab Results</h3>
+<div class="space-y-3">
+<!-- Ready -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 rounded-lg">
+<span class="material-symbols-outlined">bloodtype</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Complete Blood Count</p>
+<p class="text-xs text-slate-500">Oct 20, 2023</p>
+</div>
+</div>
+<span class="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold px-2 py-1 rounded">READY</span>
+</div>
+<!-- Ready -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 rounded-lg">
+<span class="material-symbols-outlined">metabolism</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Metabolic Panel</p>
+<p class="text-xs text-slate-500">Oct 18, 2023</p>
+</div>
+</div>
+<span class="bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold px-2 py-1 rounded">READY</span>
+</div>
+<!-- Pending -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between opacity-80">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-amber-100 dark:bg-amber-900/30 text-amber-600 rounded-lg">
+<span class="material-symbols-outlined">labs</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Thyroid Function</p>
+<p class="text-xs text-slate-500">In Progress</p>
+</div>
+</div>
+<span class="bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 text-[10px] font-bold px-2 py-1 rounded">PENDING</span>
+</div>
+</div>
+</section>
+<!-- Notifications Section -->
+<section>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 px-1">Recent Activity</h3>
+<div class="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-1">
+<div class="bg-white dark:bg-slate-900 rounded-lg p-4 mb-1 shadow-sm">
+<div class="flex gap-3">
+<div class="bg-primary/10 text-primary p-2 rounded-full h-fit shrink-0">
+<span class="material-symbols-outlined text-lg leading-none">prescriptions</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white mb-0.5">Prescription Uploaded</p>
+<p class="text-xs text-slate-500 mb-2 leading-relaxed">Dr. Sarah Smith uploaded your new prescription for Amoxicillin.</p>
+<span class="text-[10px] text-slate-400 font-medium">2 hours ago</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-lg p-4 mb-1 shadow-sm">
+<div class="flex gap-3">
+<div class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 p-2 rounded-full h-fit shrink-0">
+<span class="material-symbols-outlined text-lg leading-none">mail</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white mb-0.5">New Message</p>
+<p class="text-xs text-slate-500 mb-2 leading-relaxed">You have a new message from the clinical reception desk regarding billing.</p>
+<span class="text-[10px] text-slate-400 font-medium">5 hours ago</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-lg p-4 shadow-sm">
+<div class="flex gap-3">
+<div class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 p-2 rounded-full h-fit shrink-0">
+<span class="material-symbols-outlined text-lg leading-none">verified</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white mb-0.5">Reports Verified</p>
+<p class="text-xs text-slate-500 mb-2 leading-relaxed">Your lab results from Oct 20 have been verified by Dr. Chen.</p>
+<span class="text-[10px] text-slate-400 font-medium">Yesterday</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

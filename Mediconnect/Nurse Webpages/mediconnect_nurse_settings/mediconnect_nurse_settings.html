@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediConnect Nurse Settings - General View</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#17cfcf",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            border-left: 4px solid #17cfcf;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111818] dark:text-white min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 bg-white dark:bg-[#1a2e2e] border-r border-[#dce5e5] dark:border-[#2d4040] flex flex-col justify-between p-6">
+<div class="flex flex-col gap-8">
+<!-- Branding -->
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary size-8 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-[#111818] dark:text-white">MediConnect</span>
+</div>
+<!-- User Profile Summary -->
+<div class="flex gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 border-2 border-primary/20" data-alt="Professional headshot of Nurse Jane Doe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDsreTsl-Rm0EunG8wdZZx1Oz2tt-HKkjSxrniSghMN8LOWYzP5wekeuGC6ore9QCEiigbQfgkO-likTELEEKzvEAIPJJzqEFk2p-sijzVP6Bq_K362ze49j0xPm1NGsozPWvdxAlO7BrhEEODaKW39yPTenR-MYQaH7tQ13C23GBt0soJMdmBvabj-CPedIWfTdkwtxsZQdM270jevwPfJl4IeVH6_xSvexajAECAZHbtal2fbGvBamXzBmOBvVDRufOVQ96W9eOw");'></div>
+<div class="flex flex-col justify-center">
+<h1 class="text-[#111818] dark:text-white text-sm font-bold leading-tight">Jane Doe, RN</h1>
+<p class="text-[#638888] dark:text-[#a0c2c2] text-xs font-medium">ICU Specialist</p>
+</div>
+</div>
+<!-- Nav Links -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-semibold" href="#">
+<span class="material-symbols-outlined fill-1">person</span>
+<span class="text-sm">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#638888] dark:text-[#a0c2c2] hover:bg-gray-50 dark:hover:bg-[#253d3d] transition-colors" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="text-sm font-medium">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#638888] dark:text-[#a0c2c2] hover:bg-gray-50 dark:hover:bg-[#253d3d] transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm font-medium">Availability &amp; Shifts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#638888] dark:text-[#a0c2c2] hover:bg-gray-50 dark:hover:bg-[#253d3d] transition-colors" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="text-sm font-medium">Security</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="flex flex-col gap-4">
+<button class="flex items-center justify-center gap-2 w-full bg-primary text-white text-sm font-bold h-11 rounded-lg hover:bg-[#14b3b3] transition-colors">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>View Dashboard</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+<div class="max-w-4xl mx-auto py-10 px-8">
+<!-- Page Heading -->
+<div class="mb-8">
+<h2 class="text-[#111818] dark:text-white text-4xl font-black tracking-tight mb-2">Nurse Settings</h2>
+<p class="text-[#638888] dark:text-[#a0c2c2] text-lg">Manage your professional identity, credentials, and platform preferences.</p>
+</div>
+<!-- Profile Content Section -->
+<div class="bg-white dark:bg-[#1a2e2e] rounded-xl border border-[#dce5e5] dark:border-[#2d4040] overflow-hidden shadow-sm">
+<!-- Profile Header (Inner) -->
+<div class="p-8 border-b border-[#dce5e5] dark:border-[#2d4040] bg-gray-50/50 dark:bg-white/5">
+<div class="flex flex-col md:flex-row md:items-center gap-6">
+<div class="relative group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-xl h-32 w-32 border-4 border-white dark:border-[#1a2e2e] shadow-md" data-alt="User profile photo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAk2vsIRfKd0-BDbqN6ywoWO8y_bWObF9Kog6OOeLInj7lhQVieimXer6Z3EExJEgyjvEZR6H3CpxMvIkYssOxUnGwTuE5XfOxx2KnE01O5yTBqElcL-G8VlTnAvXO0hBwF-zSblr7qBemT0GUBGDqLiLpO6pGaYtkDpS2fTDz721DdsSh8_r07VXyi5bN-XgPH_WdHYYeXN1h_APs98YuJaxnZ1yBa0Ix-ix22Vpz9cNU4Ems36AomJZls6KpZKR7RGI9kuFdRHPg");'>
+</div>
+<button class="absolute -bottom-2 -right-2 bg-white dark:bg-[#2d4040] p-2 rounded-full shadow-lg border border-[#dce5e5] dark:border-[#2d4040] hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</button>
+</div>
+<div class="flex flex-col">
+<h3 class="text-2xl font-bold text-[#111818] dark:text-white mb-1">Jane Doe, RN</h3>
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-[#638888] dark:text-[#a0c2c2] text-sm">Primary: <span class="text-[#111818] dark:text-white font-semibold">ICU &amp; Critical Care</span></span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#dce5e5] dark:bg-[#2d4040]"></span>
+<span class="flex items-center gap-1 text-xs font-bold bg-green-100 text-green-700 px-2.5 py-1 rounded-full uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px] fill-1">verified</span>
+                                        Verified Provider
+                                    </span>
+</div>
+<div class="mt-4 flex gap-3">
+<button class="bg-primary text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#14b3b3]">Edit Details</button>
+<button class="bg-background-light dark:bg-[#253d3d] text-[#111818] dark:text-white text-xs font-bold px-4 py-2 rounded-lg border border-[#dce5e5] dark:border-[#2d4040]">Update Bio</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Profile Form Section -->
+<div class="p-8">
+<div class="mb-8">
+<h4 class="text-lg font-bold text-[#111818] dark:text-white mb-6">Professional Credentials</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#111818] dark:text-white">Full Legal Name</label>
+<input class="w-full bg-background-light dark:bg-[#253d3d] border-[#dce5e5] dark:border-[#2d4040] rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary" type="text" value="Jane Doe"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#111818] dark:text-white">Registered Nurse (RN) License #</label>
+<input class="w-full bg-background-light dark:bg-[#253d3d] border-[#dce5e5] dark:border-[#2d4040] rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary" type="text" value="RN-984421-CA"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#111818] dark:text-white">Primary Specialization</label>
+<select class="w-full bg-background-light dark:bg-[#253d3d] border-[#dce5e5] dark:border-[#2d4040] rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary">
+<option>ICU &amp; Critical Care</option>
+<option>Emergency Room (ER)</option>
+<option>Pediatrics</option>
+<option>Oncology</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#111818] dark:text-white">Secondary Specialization</label>
+<select class="w-full bg-background-light dark:bg-[#253d3d] border-[#dce5e5] dark:border-[#2d4040] rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary">
+<option>None</option>
+<option>Cardiac Surgery</option>
+<option>Neonatal ICU</option>
+<option>Palliative Care</option>
+</select>
+</div>
+</div>
+</div>
+<div class="mb-8">
+<h4 class="text-lg font-bold text-[#111818] dark:text-white mb-6">Contact Information</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#111818] dark:text-white">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-gray-400 text-[20px]">mail</span>
+<input class="w-full pl-10 bg-background-light dark:bg-[#253d3d] border-[#dce5e5] dark:border-[#2d4040] rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary" type="email" value="jane.doe@mediconnect.org"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-bold text-[#111818] dark:text-white">Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-gray-400 text-[20px]">call</span>
+<input class="w-full pl-10 bg-background-light dark:bg-[#253d3d] border-[#dce5e5] dark:border-[#2d4040] rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary" type="tel" value="+1 (555) 012-3456"/>
+</div>
+</div>
+</div>
+</div>
+<div class="mb-4">
+<h4 class="text-lg font-bold text-[#111818] dark:text-white mb-6">Professional Summary</h4>
+<div class="flex flex-col gap-2">
+<textarea class="w-full bg-background-light dark:bg-[#253d3d] border-[#dce5e5] dark:border-[#2d4040] rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary" placeholder="Write a short bio for patients to see..." rows="4">Dedicated Registered Nurse with over 8 years of experience in high-acuity ICU settings. Passionate about patient-centered care and leveraging telemedicine to improve health outcomes.</textarea>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="px-8 py-6 bg-gray-50 dark:bg-white/5 flex items-center justify-between border-t border-[#dce5e5] dark:border-[#2d4040]">
+<p class="text-xs text-[#638888] dark:text-[#a0c2c2] italic">Last updated: Oct 24, 2023 at 09:15 AM</p>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 text-sm font-bold text-[#638888] dark:text-[#a0c2c2] hover:text-[#111818] dark:hover:text-white transition-colors">Discard Changes</button>
+<button class="px-8 py-2.5 bg-primary text-white text-sm font-bold rounded-lg shadow-lg hover:bg-[#14b3b3] transition-transform active:scale-95">Save Profile</button>
+</div>
+</div>
+</div>
+<!-- Section: Quick Notification Management (Snippet for variant visibility) -->
+<div class="mt-10 bg-white dark:bg-[#1a2e2e] rounded-xl border border-[#dce5e5] dark:border-[#2d4040] p-8">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h4 class="text-lg font-bold text-[#111818] dark:text-white">Active Alerts Preview</h4>
+<p class="text-sm text-[#638888] dark:text-[#a0c2c2]">Critical communication channels for your shift</p>
+</div>
+<a class="text-primary text-sm font-bold hover:underline" href="#">Full Notification Settings</a>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-500 fill-1">emergency</span>
+<div>
+<p class="text-sm font-bold text-red-800 dark:text-red-200">Urgent Patient Alerts</p>
+<p class="text-xs text-red-600/80 dark:text-red-300/60">Real-time SMS &amp; Browser Pushes</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-red-500"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-background-light dark:bg-[#253d3d] rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">chat_bubble</span>
+<div>
+<p class="text-sm font-bold text-[#111818] dark:text-white">Platform Messages</p>
+<p class="text-xs text-[#638888] dark:text-[#a0c2c2]">Messages from medical staff and admin</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

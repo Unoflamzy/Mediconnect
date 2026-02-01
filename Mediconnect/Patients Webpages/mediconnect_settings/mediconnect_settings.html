@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediConnect Patient Settings - Card View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1773cf",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#111921",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-gray-800 px-10 py-3 bg-white dark:bg-background-dark sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-6">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+</div>
+<h2 class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">MediConnect</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden md:flex">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#637588] flex border-none bg-[#f0f2f4] dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg" data-icon="search">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111418] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#f0f2f4] dark:bg-gray-800 focus:border-none h-full placeholder:text-[#637588] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search settings..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-6">
+<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Appointments</a>
+<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Messages</a>
+</div>
+<div class="flex gap-2">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#f0f2f4] dark:bg-gray-800 text-[#111418] dark:text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200" data-alt="Patient profile picture portrait" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3dYNIvM-rICFCdSDhdQK7meeLCp4vfpQR4Yaj2LCipYiS-HYlFBknrnnb1aadOWM8ya7oqhjZuaDXWj4D_sGAzTUMFHawyApb1OCF-pRv7TjY0qHqqB_8m7W_dJo-sA1gHdLB2E4gda9i8e7gaocp7QQbQwhivsljOB7KJqY8kHHPvhbBtRIu5xPe97WPYyeVOjZBbsDvvsuXlve0WzK2fQCTAUIo8auZteknaijl133DkgXYCcKoOqg88nBuf-frw2mccvp8xqI");'></div>
+</div>
+</header>
+<main class="flex-1 px-4 md:px-10 lg:px-40 py-10">
+<div class="layout-content-container flex flex-col max-w-[1200px] mx-auto gap-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between gap-3">
+<div class="flex min-w-72 flex-col gap-1">
+<p class="text-[#111418] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Settings</p>
+<p class="text-[#637588] dark:text-gray-400 text-base font-normal leading-normal">Manage your account, health data, and preferences for your telemedicine profile.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- Main Settings Area (2 columns) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Account Settings Card -->
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-sm bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="p-6 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<h3 class="text-[#111418] dark:text-white text-xl font-bold">Account Settings</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
+<div>
+<p class="text-xs text-[#637588] uppercase font-bold tracking-wider">Email Address</p>
+<p class="text-[#111418] dark:text-white font-medium">p****t@email.com</p>
+</div>
+<div>
+<p class="text-xs text-[#637588] uppercase font-bold tracking-wider">Password</p>
+<p class="text-[#111418] dark:text-white font-medium">Last changed 3 months ago</p>
+</div>
+<div>
+<p class="text-xs text-[#637588] uppercase font-bold tracking-wider">Two-Factor Authentication</p>
+<div class="flex items-center gap-1 text-green-600">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<p class="font-medium text-sm">Enabled</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-2 border-t border-gray-50 dark:border-gray-800">
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-sm font-semibold transition-all hover:bg-blue-700">
+                                            Edit Account
+                                        </button>
+</div>
+</div>
+</div>
+<!-- Health Data Card -->
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-sm bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="p-6 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">vital_signs</span>
+</div>
+<div class="flex-1 flex justify-between items-center">
+<h3 class="text-[#111418] dark:text-white text-xl font-bold">Health Data</h3>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">HIPAA Compliant</span>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<p class="text-[#637588] dark:text-gray-400 text-sm">Manage connections to your wearable devices and export your official health records.</p>
+<div class="flex flex-wrap gap-3">
+<div class="flex items-center gap-2 px-3 py-2 bg-background-light dark:bg-gray-800 rounded-lg border border-gray-100 dark:border-gray-700">
+<span class="material-symbols-outlined text-red-500">favorite</span>
+<span class="text-sm font-medium">Apple Health</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-2 bg-background-light dark:bg-gray-800 rounded-lg border border-gray-100 dark:border-gray-700 opacity-50">
+<span class="material-symbols-outlined">watch</span>
+<span class="text-sm font-medium">Fitbit (Disconnected)</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-gray-50 dark:border-gray-800">
+<button class="flex items-center gap-2 text-primary font-bold text-sm">
+<span class="material-symbols-outlined text-lg">download</span>
+                                            Export Medical Record (PDF)
+                                        </button>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-sm font-semibold transition-all hover:bg-blue-700">
+                                            Manage Integrations
+                                        </button>
+</div>
+</div>
+</div>
+<!-- Communications Card -->
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-sm bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="p-6 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<h3 class="text-[#111418] dark:text-white text-xl font-bold">Communications</h3>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col">
+<span class="font-medium">SMS Alerts</span>
+<span class="text-xs text-[#637588]">Appointment reminders and urgent updates</span>
+</div>
+<div class="w-10 h-5 bg-primary rounded-full relative">
+<div class="absolute right-1 top-1 size-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between py-2 border-t border-gray-50 dark:border-gray-800">
+<div class="flex flex-col">
+<span class="font-medium">Email Newsletters</span>
+<span class="text-xs text-[#637588]">Health tips and platform updates</span>
+</div>
+<div class="w-10 h-5 bg-gray-300 dark:bg-gray-700 rounded-full relative">
+<div class="absolute left-1 top-1 size-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between py-2 border-t border-gray-50 dark:border-gray-800">
+<div class="flex flex-col">
+<span class="font-medium">Push Notifications</span>
+<span class="text-xs text-[#637588]">In-app chat and call alerts</span>
+</div>
+<div class="w-10 h-5 bg-primary rounded-full relative">
+<div class="absolute right-1 top-1 size-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-2">
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-sm font-semibold transition-all hover:bg-blue-700">
+                                            Save Preferences
+                                        </button>
+</div>
+</div>
+</div>
+<!-- Payments Card -->
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-sm bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="p-6 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<h3 class="text-[#111418] dark:text-white text-xl font-bold">Payments</h3>
+</div>
+<div class="flex flex-col md:flex-row gap-4">
+<div class="flex-1 p-4 border border-gray-100 dark:border-gray-800 rounded-lg bg-background-light dark:bg-gray-800 flex items-center gap-4">
+<div class="size-10 bg-white dark:bg-gray-700 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+</div>
+<div>
+<p class="font-bold text-sm">Visa ending in 1234</p>
+<p class="text-xs text-[#637588]">Expires 12/26</p>
+</div>
+<span class="ml-auto text-primary text-xs font-bold uppercase cursor-pointer">Default</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-gray-50 dark:border-gray-800">
+<button class="text-[#637588] dark:text-gray-400 text-sm font-medium hover:text-primary transition-colors">View Billing History</button>
+<button class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-sm font-semibold transition-all hover:bg-blue-700">
+                                            Update Card
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar (1 column) -->
+<div class="flex flex-col gap-6">
+<!-- Security Score Widget -->
+<div class="p-6 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
+<h4 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shield</span>
+                                    Security Score
+                                </h4>
+<div class="flex flex-col items-center gap-4">
+<div class="relative size-32 flex items-center justify-center">
+<svg class="size-full rotate-[-90deg]">
+<circle class="text-gray-100 dark:text-gray-800" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="91.1" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black">75%</span>
+<span class="text-[10px] uppercase font-bold text-green-600">Good</span>
+</div>
+</div>
+<p class="text-center text-sm text-[#637588]">Your account is fairly secure. Complete these steps to reach 100%.</p>
+<ul class="w-full space-y-2">
+<li class="flex items-center gap-2 text-xs text-primary font-medium cursor-pointer hover:underline">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                                            Setup Biometric Login
+                                        </li>
+<li class="flex items-center gap-2 text-xs text-primary font-medium cursor-pointer hover:underline">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                                            Add Backup Email
+                                        </li>
+</ul>
+</div>
+</div>
+<!-- Quick Links & Help -->
+<div class="p-6 bg-white dark:bg-gray-900 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
+<h4 class="text-sm font-bold text-[#637588] uppercase tracking-widest mb-4">Support</h4>
+<nav class="flex flex-col gap-3">
+<a class="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">help_center</span>
+                                        Help Center
+                                    </a>
+<a class="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">description</span>
+                                        Terms of Service
+                                    </a>
+<a class="flex items-center gap-3 text-sm font-medium hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">policy</span>
+                                        Privacy Policy
+                                    </a>
+<div class="h-px bg-gray-100 dark:bg-gray-800 my-2"></div>
+<button class="flex items-center gap-3 text-sm font-medium text-red-500 hover:text-red-700 transition-colors">
+<span class="material-symbols-outlined text-lg">delete_forever</span>
+                                        Delete Account
+                                    </button>
+</nav>
+</div>
+<!-- Support Banner -->
+<div class="rounded-xl overflow-hidden relative group cursor-pointer">
+<div class="w-full h-32 bg-primary/90 flex flex-col justify-end p-4 text-white">
+<div class="absolute inset-0 bg-cover bg-center opacity-20" data-alt="Abstract medical pattern" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzR1R27DFSvEEg8QTbOEnlBYTpAbBHeDybTDS-UdrBtsSfnJny3vo9595hmwq13N13zDzKfWrHtoc6SBt3mojJa215iJFvAqd5QzEbGeUMYuQkviDG2UPSXkkYYrrm4dVQnM7md51Jqbgv332wAj6_BJglyXa_ZgBAftH6iaPt-MykNbYgG7dydJ92fRI90r7mMZi9dOvaP-NRlsxkq5Qm-ciEFusN8oQPggjBgG0ZfAwWO1IHzk1dDLxn4Nqg6kdutGU6iNEPizA');"></div>
+<p class="font-bold relative z-10">Need medical help?</p>
+<p class="text-xs opacity-90 relative z-10">Chat with a nurse 24/7</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

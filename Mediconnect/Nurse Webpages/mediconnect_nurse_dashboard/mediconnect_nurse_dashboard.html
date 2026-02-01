@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediConnect Nurse Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13b6ec",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#101d22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            background-color: #13b6ec20;
+            color: #111618;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111618] dark:text-white">
+<div class="flex h-screen overflow-hidden">
+<!-- Side Navigation -->
+<aside class="w-64 border-r border-[#dbe3e6] dark:border-[#2a3a40] bg-white dark:bg-[#16252a] flex flex-col justify-between p-4 shrink-0">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary rounded-lg p-2 text-white">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[#111618] dark:text-white text-lg font-bold leading-tight">MediConnect</h1>
+<p class="text-[#617f89] text-xs font-normal">Nurse Dashboard</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg sidebar-active group" href="/Nurse Webpages/mediconnect_nurse_dashboard/mediconnect_nurse_dashboard.html">
+<span class="material-symbols-outlined text-primary">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617f89] hover:bg-[#f0f3f4] dark:hover:bg-[#2a3a40] transition-colors group" href="/Nurse Webpages/mediconnect_nurse_follow_ups/mediconnect_nurse_follow_ups.html">
+<span class="material-symbols-outlined group-hover:text-[#111618] dark:group-hover:text-white">assignment_turned_in</span>
+<span class="text-sm font-medium group-hover:text-[#111618] dark:group-hover:text-white">Patient Follow-ups</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617f89] hover:bg-[#f0f3f4] dark:hover:bg-[#2a3a40] transition-colors group" href="/Nurse Webpages/mediconnect_nurse_communication_hub/mediconnect_nurse_communication_hub.html">
+<span class="material-symbols-outlined group-hover:text-[#111618] dark:group-hover:text-white">chat_bubble</span>
+<span class="text-sm font-medium group-hover:text-[#111618] dark:group-hover:text-white">Communication</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617f89] hover:bg-[#f0f3f4] dark:hover:bg-[#2a3a40] transition-colors group" href="/Nurse Webpages/mediconnect_nurse_patients/mediconnect_nurse_patients.html">
+<span class="material-symbols-outlined group-hover:text-[#111618] dark:group-hover:text-white">groups</span>
+<span class="text-sm font-medium group-hover:text-[#111618] dark:group-hover:text-white">Patients</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617f89] hover:bg-[#f0f3f4] dark:hover:bg-[#2a3a40] transition-colors group" href="/Nurse Webpages/mediconnect_nurse_settings/mediconnect_nurse_settings.html">
+<span class="material-symbols-outlined group-hover:text-[#111618] dark:group-hover:text-white">settings</span>
+<span class="text-sm font-medium group-hover:text-[#111618] dark:group-hover:text-white">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#617f89] hover:bg-[#f0f3f4] dark:hover:bg-[#2a3a40] transition-colors group" href="/Nurse Webpages/mediconnect_nurse_support/mediconnect_nurse_support.html">
+<span class="material-symbols-outlined group-hover:text-[#111618] dark:group-hover:text-white">help</span>
+<span class="text-sm font-medium group-hover:text-[#111618] dark:group-hover:text-white">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col overflow-y-auto">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between border-b border-[#dbe3e6] dark:border-[#2a3a40] bg-white dark:bg-[#16252a] px-8 py-3 sticky top-0 z-10">
+<div class="flex items-center gap-8 flex-1">
+<label class="flex flex-col min-w-40 h-10 w-full max-w-md">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#617f89] flex border-none bg-[#f0f3f4] dark:bg-[#2a3a40] items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-[#f0f3f4] dark:bg-[#2a3a40] text-[#111618] dark:text-white focus:ring-0 h-full placeholder:text-[#617f89] px-4 rounded-r-lg text-sm" placeholder="Search patients, records, or appointments..."/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 rounded-lg bg-[#f0f3f4] dark:bg-[#2a3a40] text-[#111618] dark:text-white">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-[#2a3a40]"></span>
+</button>
+<div class="h-8 w-[1px] bg-[#dbe3e6] dark:bg-[#2a3a40] mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-tight">Nurse Sarah J.</p>
+<p class="text-xs text-[#617f89]">Shift: Day (08:00 - 18:00)</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="nurse professional profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5DqtvoGoLFDxn5oISW9ioyFkLEJBt8f0bLjHwQ4xr2ZhYd6PAiGq2DjW-FNiRaVaX5YqYVlAJbkYKJubArTwPxncAXdjzFLmzxk87V3B4yI6YQVplDvURp3QDuqfwIjLjFGcga_YLYZxJVPgpPs09Vw0jGiUcGO1DxK0GedM8UnDCgMPGa9yWQPuThOwnCHQk6evuIFZZGNXBgrm1ga9LhVffLOZNUl9-_46mNMwlNXWxx9QDkoSOkD4MdRQF9BDSQwBIRf6dLXU");'></div>
+</div>
+</div>
+</header>
+<main class="p-8 flex flex-col gap-6">
+<!-- Alerts Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-12">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-xl border-l-4 border-red-500 bg-white dark:bg-[#16252a] p-5 shadow-sm border border-y-[#dbe3e6] border-r-[#dbe3e6] dark:border-y-[#2a3a40] dark:border-r-[#2a3a40]">
+<div class="flex items-center gap-4">
+<div class="bg-red-100 dark:bg-red-900/30 p-2 rounded-full text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined">priority_high</span>
+</div>
+<div class="flex flex-col">
+<p class="text-[#111618] dark:text-white text-base font-bold">Critical Alerts</p>
+<p class="text-[#617f89] text-sm">2 medication reminders (Overdue) and 1 vital sign anomaly (Patient #4402).</p>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors">
+<span>Review All Alerts</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Today's Appointments -->
+<div class="lg:col-span-8 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold tracking-tight">Today's Appointments</h2>
+<button class="text-primary text-sm font-medium hover:underline">View Schedule</button>
+</div>
+<div class="flex overflow-x-auto gap-4 pb-2 scrollbar-hide">
+<!-- Appt Card 1 -->
+<div class="flex flex-col gap-4 p-4 rounded-xl border border-[#dbe3e6] dark:border-[#2a3a40] bg-white dark:bg-[#16252a] min-w-[240px] shadow-sm flex-1">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="profile image of patient john doe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAkt1NHImTqOXq86wmC4iRgr_V3qXt5ZCcrmxfALbkr2IlwqpmmzOoCU8_63rlCiOie3HwqgvtItDx09kj-CnPWPkL5R0QXyK_xTeExizEvVarE54hNFgJgN4plAGJspgfEGVTjBlWsZCTQY6lc8Hf-L_SkZPMYH9bgtZ8vCoUSYJnVOWSUCAHxF-kby4wBvum8wSUP8XoEW6nf8wqMjUnURVButE67aBLNm88WpDfhsoTz_Gv3jsXHCqgRMgYlW3PMiP4HYgioIXA");'></div>
+<div>
+<div class="flex justify-between items-start mb-1">
+<p class="text-[#111618] dark:text-white text-base font-bold">John Doe</p>
+<span class="text-primary text-xs font-bold px-2 py-0.5 bg-primary/10 rounded">09:00 AM</span>
+</div>
+<p class="text-[#617f89] text-xs font-medium uppercase tracking-wider">Annual Checkup</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 text-xs font-bold rounded-lg border border-[#dbe3e6] dark:border-[#2a3a40] hover:bg-gray-50 dark:hover:bg-[#2a3a40]">Profile</button>
+<button class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-primary text-white hover:bg-primary/90">Check-in</button>
+</div>
+</div>
+<!-- Appt Card 2 -->
+<div class="flex flex-col gap-4 p-4 rounded-xl border border-[#dbe3e6] dark:border-[#2a3a40] bg-white dark:bg-[#16252a] min-w-[240px] shadow-sm flex-1">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="profile image of patient sarah smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA4NUFv04LQWREEvDRvxbyuKf3-msvApgGC0YBW7oLK-I1cd6GvEXRvlV4ks73rCbq6HaBka2zvnGX-5axRQWTNqTcIlpomLZRYOkkg6aPPGItnCrD-7j0JuW6JuAiEEOLH4Q5DCy9EYbAuuW__OJxlqUTBWlS2hvDFPz8OnzHREzOSxv2uS4F8p-OUX_6earIoINpazK70axEKP1Zhc5gYLtSiNtFufTiQVwj6lL-N-51L4mJPXbv3HwY5j4EmZ_0pnrcgcOfHQN0");'></div>
+<div>
+<div class="flex justify-between items-start mb-1">
+<p class="text-[#111618] dark:text-white text-base font-bold">Sarah Smith</p>
+<span class="text-primary text-xs font-bold px-2 py-0.5 bg-primary/10 rounded">10:30 AM</span>
+</div>
+<p class="text-[#617f89] text-xs font-medium uppercase tracking-wider">Post-Op Review</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 text-xs font-bold rounded-lg border border-[#dbe3e6] dark:border-[#2a3a40] hover:bg-gray-50 dark:hover:bg-[#2a3a40]">Profile</button>
+<button class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-primary text-white hover:bg-primary/90">Check-in</button>
+</div>
+</div>
+<!-- Appt Card 3 -->
+<div class="flex flex-col gap-4 p-4 rounded-xl border border-[#dbe3e6] dark:border-[#2a3a40] bg-white dark:bg-[#16252a] min-w-[240px] shadow-sm flex-1">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="profile image of patient mike johnson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtjtiCryY6HUpVZguCBzdEdFh6L_x18YAuLvqm7hDGa1LzvGfnobLJy8G70BB55KJ2J-0-b3KCYy6tWP4tJ17jtmXN-TKc0nt5Jv5iyW7RcFoQqSjMlrbUEs-vH2pI-FXJtzk2zSinsFFStJ0Ogo9m0PkFSB0NHxlvL9Os7_SPT37q4LI354iULLoTPsyCaxBsY7NR11j3vnYdy_hzQF-chZNgeKu2kZipY9RVT0D1crLcPIjjJGlZPro9rauNSJjthEbNIop0opk");'></div>
+<div>
+<div class="flex justify-between items-start mb-1">
+<p class="text-[#111618] dark:text-white text-base font-bold">Mike Johnson</p>
+<span class="text-primary text-xs font-bold px-2 py-0.5 bg-primary/10 rounded">11:15 AM</span>
+</div>
+<p class="text-[#617f89] text-xs font-medium uppercase tracking-wider">Fever Monitoring</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 text-xs font-bold rounded-lg border border-[#dbe3e6] dark:border-[#2a3a40] hover:bg-gray-50 dark:hover:bg-[#2a3a40]">Profile</button>
+<button class="flex-1 py-1.5 text-xs font-bold rounded-lg bg-primary text-white hover:bg-primary/90">Check-in</button>
+</div>
+</div>
+</div>
+<!-- Patient Status List -->
+<div class="flex flex-col gap-4 mt-4">
+<h2 class="text-xl font-bold tracking-tight">Patient Flow Status</h2>
+<div class="bg-white dark:bg-[#16252a] border border-[#dbe3e6] dark:border-[#2a3a40] rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#f0f3f4] dark:bg-[#2a3a40]">
+<tr>
+<th class="px-6 py-3 text-xs font-bold text-[#617f89] uppercase">Patient</th>
+<th class="px-6 py-3 text-xs font-bold text-[#617f89] uppercase">Time</th>
+<th class="px-6 py-3 text-xs font-bold text-[#617f89] uppercase">Status</th>
+<th class="px-6 py-3 text-xs font-bold text-[#617f89] uppercase">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe3e6] dark:divide-[#2a3a40]">
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-full bg-[#f0f3f4] dark:bg-[#2a3a40] flex items-center justify-center text-xs font-bold">JD</div>
+<span class="text-sm font-semibold">John Doe</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#617f89]">09:12 AM</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">radio_button_checked</span>
+<span class="text-sm font-medium">Checked-in</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary text-sm font-bold">Manage</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-full bg-[#f0f3f4] dark:bg-[#2a3a40] flex items-center justify-center text-xs font-bold">SS</div>
+<span class="text-sm font-semibold">Sarah Smith</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#617f89]">10:35 AM</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-orange-500">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+<span class="text-sm font-medium">In-Consultation</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary text-sm font-bold">View Vitals</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-full bg-[#f0f3f4] dark:bg-[#2a3a40] flex items-center justify-center text-xs font-bold">MJ</div>
+<span class="text-sm font-semibold">Mike Johnson</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#617f89]">11:20 AM</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-green-500">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="text-sm font-medium">Awaiting Post-Care</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<button class="bg-primary text-white px-3 py-1 rounded text-xs font-bold">Finalize</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Follow-up Tasks Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold tracking-tight">Follow-up Tasks</h2>
+<button class="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-[#2a3a40]">
+<span class="material-symbols-outlined text-[#617f89]">more_horiz</span>
+</button>
+</div>
+<div class="bg-white dark:bg-[#16252a] border border-[#dbe3e6] dark:border-[#2a3a40] rounded-xl p-4 shadow-sm flex flex-col gap-4">
+<div class="flex flex-col gap-3">
+<!-- Task 1 -->
+<div class="flex items-start gap-3 p-3 rounded-lg border border-transparent hover:border-primary/20 hover:bg-primary/5 transition-all cursor-pointer group">
+<div class="pt-1">
+<input class="rounded text-primary focus:ring-primary h-5 w-5 cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-center">
+<p class="text-sm font-bold">Call back Emily Davis</p>
+<span class="bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Urgent</span>
+</div>
+<p class="text-xs text-[#617f89]">Confirm new dosage for hypertension meds.</p>
+</div>
+</div>
+<!-- Task 2 -->
+<div class="flex items-start gap-3 p-3 rounded-lg border border-transparent hover:border-primary/20 hover:bg-primary/5 transition-all cursor-pointer">
+<div class="pt-1">
+<input class="rounded text-primary focus:ring-primary h-5 w-5 cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-center">
+<p class="text-sm font-bold">Verify Lab Results</p>
+<span class="bg-gray-100 dark:bg-[#2a3a40] text-[#617f89] dark:text-gray-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Routine</span>
+</div>
+<p class="text-xs text-[#617f89]">Check lipid panel for Patient #3928.</p>
+</div>
+</div>
+<!-- Task 3 -->
+<div class="flex items-start gap-3 p-3 rounded-lg border border-transparent hover:border-primary/20 hover:bg-primary/5 transition-all cursor-pointer">
+<div class="pt-1">
+<input class="rounded text-primary focus:ring-primary h-5 w-5 cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-center">
+<p class="text-sm font-bold">Prep Room 4</p>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Routine</span>
+</div>
+<p class="text-xs text-[#617f89]">Echocardiogram equipment setup for 2 PM.</p>
+</div>
+</div>
+<!-- Task 4 -->
+<div class="flex items-start gap-3 p-3 rounded-lg border border-transparent hover:border-primary/20 hover:bg-primary/5 transition-all cursor-pointer">
+<div class="pt-1">
+<input class="rounded text-primary focus:ring-primary h-5 w-5 cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col flex-1 gap-1">
+<div class="flex justify-between items-center">
+<p class="text-sm font-bold">Prescription Renewal</p>
+<span class="bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Urgent</span>
+</div>
+<p class="text-xs text-[#617f89]">Update pharmacy details for Robert P.</p>
+</div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border-2 border-dashed border-[#dbe3e6] dark:border-[#2a3a40] text-[#617f89] text-sm font-medium hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add New Task</span>
+</button>
+</div>
+<!-- Communication Mini-Panel -->
+<div class="bg-white dark:bg-[#16252a] border border-[#dbe3e6] dark:border-[#2a3a40] rounded-xl p-4 shadow-sm flex flex-col gap-4">
+<h3 class="text-sm font-bold">Recent Messages</h3>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/20 text-primary flex items-center justify-center text-xs font-bold">DR</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold truncate">Dr. Aris Thorne</p>
+<p class="text-[10px] text-[#617f89] truncate">Stat vitals for room 3 please...</p>
+</div>
+<span class="text-[10px] text-[#617f89]">2m ago</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 flex items-center justify-center text-xs font-bold">RE</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold truncate">Reception</p>
+<p class="text-[10px] text-[#617f89] truncate">Patient Smith has arrived...</p>
+</div>
+<span class="text-[10px] text-[#617f89]">15m ago</span>
+</div>
+</div>
+<button class="w-full py-2 rounded-lg bg-[#f0f3f4] dark:bg-[#2a3a40] text-sm font-bold">Open Messenger</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

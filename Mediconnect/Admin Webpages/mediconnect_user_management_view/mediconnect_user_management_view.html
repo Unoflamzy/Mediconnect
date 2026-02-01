@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediConnect User Management View</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#144bb8",
+              "background-light": "#f6f6f8",
+              "background-dark": "#111621",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .badge-admin { background-color: #f3e8ff; color: #7e22ce; }
+        .badge-doctor { background-color: #dbeafe; color: #1d4ed8; }
+        .badge-nurse { background-color: #dcfce7; color: #15803d; }
+        .badge-patient { background-color: #ccfbf1; color: #0f766e; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111318] dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-solid border-[#e5e7eb] dark:border-[#2a303c] bg-white dark:bg-[#1a2130] px-4 md:px-10 lg:px-40 py-3">
+<div class="flex items-center justify-between whitespace-nowrap">
+<div class="flex items-center gap-4">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg text-white">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">MediConnect <span class="text-primary">Admin</span></h2>
+</div>
+<div class="flex flex-1 justify-end items-center gap-8">
+<nav class="hidden lg:flex items-center gap-9">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-bold text-primary border-b-2 border-primary py-1" href="#">Users</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Appointments</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Analytics</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-[#636f88]">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-primary/20" data-alt="Admin user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC2AyLpzz46D1-plKeRD40153Yc-VNcgh17ESPyepckhYMt_DX6K0MXrv6SNphxOGSI3v6kL6ojDlWXHSC9S7ikLrTIti8tdCYkcRRyZypvPrjV3qAckHxhJqStKIwACYvaW4VJ_XpdAI5Pp1CwT0Xka0Q2_YqItu_zx6Aoa-JaCNfL1cKewEtheH7BJw87X7t0-hUSLRUvfQcY9Xh8a3iPJEAGiXGQ3OqeKb9swGTPioHKPWpVbO62saJslm9BNX8vyRL6I7h92K8");'></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-4 md:px-10 lg:px-40 py-10">
+<div class="max-w-[1280px] mx-auto flex flex-col gap-6">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-black leading-tight tracking-[-0.033em]">User Management</h1>
+<p class="text-[#636f88] dark:text-gray-400 text-base font-normal">Manage and oversee all platform users across the MediConnect network. <span class="font-semibold text-primary">1,284 total users</span></p>
+</div>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center gap-2 rounded-lg h-11 px-5 bg-primary text-white text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span class="truncate">Add New User</span>
+</button>
+</div>
+<!-- Search and Filters -->
+<div class="bg-white dark:bg-[#1a2130] p-4 rounded-xl border border-[#e5e7eb] dark:border-[#2a303c] shadow-sm flex flex-col gap-4">
+<div class="flex flex-col lg:flex-row gap-4">
+<!-- Search Bar -->
+<div class="flex-1">
+<label class="flex flex-col min-w-40 h-11 w-full relative">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-[#636f88]">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input w-full h-full rounded-lg border-none bg-background-light dark:bg-[#111621] pl-12 pr-4 text-[#111318] dark:text-white placeholder:text-[#636f88] text-sm focus:ring-2 focus:ring-primary/50" placeholder="Search users by name, email, or hospital ID..."/>
+</label>
+</div>
+<!-- Filters -->
+<div class="flex gap-3 flex-wrap">
+<div class="relative inline-block text-left">
+<button class="flex h-11 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-[#111621] px-4 border border-transparent hover:border-gray-300 dark:hover:border-gray-700 transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<p class="text-sm font-medium">All Roles</p>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<div class="relative inline-block text-left">
+<button class="flex h-11 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-[#111621] px-4 border border-transparent hover:border-gray-300 dark:hover:border-gray-700 transition-all">
+<span class="material-symbols-outlined text-[18px]">fiber_manual_record</span>
+<p class="text-sm font-medium">Any Status</p>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+<button class="flex h-11 items-center justify-center gap-x-2 rounded-lg bg-background-light dark:bg-[#111621] px-4 border border-transparent hover:bg-gray-200 dark:hover:bg-gray-700 transition-all text-[#636f88]">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span class="text-sm font-medium">Reset Filters</span>
+</button>
+</div>
+</div>
+<!-- Chips for Quick Role Filtering -->
+<div class="flex gap-2 flex-wrap pt-2 border-t border-gray-100 dark:border-gray-800">
+<span class="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center pr-2">Quick Access:</span>
+<button class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold hover:bg-primary/20 transition-colors">Admin</button>
+<button class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Doctor</button>
+<button class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Nurse</button>
+<button class="px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Patient</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-white dark:bg-[#1a2130] rounded-xl border border-[#e5e7eb] dark:border-[#2a303c] shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-[#1d2636] border-b border-[#e5e7eb] dark:border-[#2a303c]">
+<th class="px-6 py-4 text-xs font-bold uppercase text-[#636f88] tracking-wider">User Name</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-[#636f88] tracking-wider">Email Address</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-[#636f88] tracking-wider">Role</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-[#636f88] tracking-wider">Joined Date</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-[#636f88] tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase text-[#636f88] tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e5e7eb] dark:divide-[#2a303c]">
+<!-- Row 1 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-[#111621] transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-center bg-cover border border-gray-200" data-alt="Portrait of John Doe" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCd9HMU2mVQMfGyQttHQDSx9RBLwYOX0dTQhs5BCzeLU8WtBpz6dtW0J0yO_UTBahtM6sGJkJYgsopmQj2RyRJgJp2XIEhZxhjQeum4dKocXC1XEPk4uKmk8CGP2hZAL-01TA-uiOsAd4O7TPkx_gisDBfwd5VP1E69jXdBbUHqWtPordHchsdUlsijYoyyq73kU5cjidAgdz-ScIF9iY084OxkAx1Uyz6KMlK91RjO-ks5wtmfE9Mx9pWtnosJTNMhQdmtl7PLRc');"></div>
+<span class="font-semibold text-sm">John Doe</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">john.doe@mediconnect.com</td>
+<td class="px-6 py-4">
+<span class="badge-admin px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">Admin</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">Oct 12, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors" title="Edit User">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors" title="Reset Password">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors" title="Delete User">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-[#111621] transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-center bg-cover border border-gray-200" data-alt="Portrait of Dr. Sarah Smith" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC9IT-WdbP4Xsyc0pAdkINWyIQ21gCk5MJ20nvf50N57REEGL718qQCgPrw5DNDVV4DWVyq4JRFXx_FEjIqI2f-M2LCvV2TIYFh74i1alIz4AAlKIurJan32ObsL5fYdKM_gvDEO7lUTdjc9wridSTHJL6IYhWm1FzgpjfKYkqcvxVDbpTlJkoK1YI8LdSYqwc18N4v9hO_JXr6cXilr-RwdYDg5b7bi8-Lo_Fluwect02ZDd7b0R58f1JjAQsfaGmPqYf7XxWQMTw');"></div>
+<span class="font-semibold text-sm">Dr. Sarah Smith</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">s.smith@mediconnect.com</td>
+<td class="px-6 py-4">
+<span class="badge-doctor px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">Doctor</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">Nov 05, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-gray-500 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">lock_reset</span></button>
+<button class="p-2 text-gray-500 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-[#111621] transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-center bg-cover border border-gray-200" data-alt="Portrait of Nurse James Wilson" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB2wrUEYK9e-d9HeL1HKhhAiGdJ3J9jGuQ5IHwZszIzog5AsAXyy1jYzQUFyGLT1W6tfixgvLI7aMaVHbCO5-kf9I1Hb8pcirDBb5y2xllHbZf5MAgn1_3Sf9J-eWMT1UjU7tbvY7839oGPgm-TVj3S2WhyxOLcuj8XTZ9pr88DgV9vxfT-2OFdQXPLQCHiANpWl9UcMULBzwvNr-3KBqn7-G0cbcUaydAN74I-wvXpe_TWTyQ4z8tvm4uprmhHO0nHXacX8NvqMgA');"></div>
+<span class="font-semibold text-sm">Nurse James Wilson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">j.wilson@mediconnect.com</td>
+<td class="px-6 py-4">
+<span class="badge-nurse px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">Nurse</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">Jan 15, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-gray-500 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">lock_reset</span></button>
+<button class="p-2 text-gray-500 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-[#111621] transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-center bg-cover border border-gray-200" data-alt="Portrait of Emily Chen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJ4HN8wmguhnulQGycxLv1bhqZJ7h_MeCx5KakFbl-AOUDnPQFQgcAFjH4S4f1GRLovYEw6FP8WsjYeAvEzjhGhJHhPKSWtJxDwRzvILV2VilYyleHJ1tyHzbZARcqcqkIqyiPthNuZBumMAkM1PslUhjSv759VlrdVdJDaySt5B_RphN_HoTf09voamnuv4HsQAfhcd-gsB-a5i4jvBtYoiGB2vNJXEbIoHR479DITgpXoRw6c9e_jAvnKCeQx4r_YgEb9nHgJ4s');"></div>
+<span class="font-semibold text-sm">Emily Chen</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">e.chen@gmail.com</td>
+<td class="px-6 py-4">
+<span class="badge-patient px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">Patient</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">Feb 20, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-amber-500"></span>
+<span class="text-sm font-medium">Pending</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-gray-500 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">lock_reset</span></button>
+<button class="p-2 text-gray-500 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-[#111621] transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-center bg-cover border border-gray-200" data-alt="Portrait of Robert Brown" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD6ID2CxlTvWvswkBM0eNHHh3PERxvEQ0uiKDDRF6OKem8-mtXqh5yCjHzBD-JSICSNTUjDNpPx-NaUnC_zvS7HcbMOZ-8TCP7Ap7RAZlPnhqqoD2W5B5-nQtCDVN_UUsruOa84B721rWwv0KKAlR9FpDu2x87GGyOrNIb9ZSmQCJ33bIhpfKneRH69PkNKjRdMQm4_v6ctV2QomZYhjManECrtWCRC7XodEXLwZrWocdCnycZa4BerjS9foUQS90zniDt5OvBXn-M');"></div>
+<span class="font-semibold text-sm">Robert Brown</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">r.brown@mediconnect.com</td>
+<td class="px-6 py-4">
+<span class="badge-doctor px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight">Doctor</span>
+</td>
+<td class="px-6 py-4 text-sm text-[#636f88] dark:text-gray-400">Mar 01, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-red-500"></span>
+<span class="text-sm font-medium">Suspended</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 text-gray-500 hover:text-amber-500 hover:bg-amber-100 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">lock_reset</span></button>
+<button class="p-2 text-gray-500 hover:text-red-500 hover:bg-red-100 rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-gray-50 dark:bg-[#1d2636] px-6 py-4 flex items-center justify-between border-t border-[#e5e7eb] dark:border-[#2a303c]">
+<div class="text-sm text-[#636f88] dark:text-gray-400 font-medium">
+                            Showing <span class="text-[#111318] dark:text-white">1</span> to <span class="text-[#111318] dark:text-white">5</span> of <span class="text-[#111318] dark:text-white">1,284</span> entries
+                        </div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-sm font-bold hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50 transition-all" disabled="">Previous</button>
+<div class="flex gap-1">
+<button class="size-9 flex items-center justify-center rounded-lg text-sm font-bold bg-primary text-white">1</button>
+<button class="size-9 flex items-center justify-center rounded-lg text-sm font-bold hover:bg-gray-200 dark:hover:bg-gray-800">2</button>
+<button class="size-9 flex items-center justify-center rounded-lg text-sm font-bold hover:bg-gray-200 dark:hover:bg-gray-800">3</button>
+<span class="size-9 flex items-center justify-center text-gray-400">...</span>
+<button class="size-9 flex items-center justify-center rounded-lg text-sm font-bold hover:bg-gray-200 dark:hover:bg-gray-800">129</button>
+</div>
+<button class="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-sm font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all">Next</button>
+</div>
+</div>
+</div>
+<!-- Footer Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-[#1a2130] p-4 rounded-xl border border-[#e5e7eb] dark:border-[#2a303c] shadow-sm flex items-center gap-4">
+<div class="size-12 rounded-lg bg-purple-100 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#636f88] uppercase tracking-wider">Admins</p>
+<p class="text-xl font-black">24</p>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1a2130] p-4 rounded-xl border border-[#e5e7eb] dark:border-[#2a303c] shadow-sm flex items-center gap-4">
+<div class="size-12 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#636f88] uppercase tracking-wider">Doctors</p>
+<p class="text-xl font-black">182</p>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1a2130] p-4 rounded-xl border border-[#e5e7eb] dark:border-[#2a303c] shadow-sm flex items-center gap-4">
+<div class="size-12 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined">self_care</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#636f88] uppercase tracking-wider">Nurses</p>
+<p class="text-xl font-black">416</p>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1a2130] p-4 rounded-xl border border-[#e5e7eb] dark:border-[#2a303c] shadow-sm flex items-center gap-4">
+<div class="size-12 rounded-lg bg-teal-100 flex items-center justify-center text-teal-600">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div>
+<p class="text-xs font-bold text-[#636f88] uppercase tracking-wider">Patients</p>
+<p class="text-xl font-black">662</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-[#e5e7eb] dark:border-[#2a303c] bg-white dark:bg-[#1a2130] px-4 md:px-10 lg:px-40 py-6">
+<div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[#636f88]">
+<p>© 2024 MediConnect Platform. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Support Center</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

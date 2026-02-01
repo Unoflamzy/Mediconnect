@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediConnect Nurse Patient Directory - Table View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#17cfcf",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#112121",
+                        "status-stable": "#22c55e",
+                        "status-guarded": "#f59e0b",
+                        "status-critical": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111818] dark:text-white min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dce5e5] dark:border-[#2a3a3a] bg-white dark:bg-[#1a2a2a] px-10 py-3">
+<div class="flex items-center gap-4 text-[#111818] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold tracking-tight">MediConnect</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-bold border-b-2 border-primary py-1" href="#">Patient Directory</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Schedules</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Messages</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide">
+<span class="truncate">Nurse Profile</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f4] dark:bg-[#2a3a3a] text-[#111818] dark:text-white transition-all hover:bg-gray-200 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#f0f4f4] dark:bg-[#2a3a3a] text-[#111818] dark:text-white transition-all hover:bg-gray-200 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Profile picture of a professional nurse" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFzk_gTcb3Z8yhvIm_SOZ3c8QjdnJ_SKnWVRuwNicgOEN-QGbUVWmXl34B_B0yUnCPziQleF6xkodvGvFBhCC6qNBGh9I8O5Yr9A5jyAaRnzsfdnqW5AADVt6G1ESb_57WReS6KWc-mVVWJJ5zD3N2QBCzPLRV9nLPQAEp90TXMnY2OuiKqHFz5G7oA5b6zuBnfsrLBjMJTLIoxlLcyqv4bnuJSz9F7zhVCkamAv1BiSA-T6uY7wUbWWUUDoqSjuZZ03rkDUbbPwU");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 md:px-10 xl:px-40 py-8">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 mb-6">
+<div class="flex flex-col gap-2">
+<h1 class="text-[#111818] dark:text-white text-4xl font-black leading-tight tracking-tight">Patient Directory</h1>
+<p class="text-[#638888] dark:text-gray-400 text-base font-normal">Monitor real-time patient status and clinical histories across your assigned wards.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1a2a2a] border border-[#dce5e5] dark:border-[#2a3a3a] rounded-lg text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                            Export Data
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+                            Admit Patient
+                        </button>
+</div>
+</div>
+<!-- Search and Filters -->
+<div class="bg-white dark:bg-[#1a2a2a] rounded-xl border border-[#dce5e5] dark:border-[#2a3a3a] mb-6 shadow-sm overflow-hidden">
+<div class="p-4 flex flex-col md:flex-row gap-4">
+<div class="flex-1">
+<label class="flex flex-col min-w-40 h-11 w-full relative">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-[#dce5e5] dark:border-[#2a3a3a] focus-within:border-primary transition-colors">
+<div class="text-[#638888] flex items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent text-[#111818] dark:text-white focus:ring-0 placeholder:text-[#638888] px-4 text-base font-normal" placeholder="Search by Patient Name or ID..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-3 flex-wrap">
+<button class="flex h-11 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f4f4] dark:bg-[#2a3a3a] px-4 border border-transparent hover:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-[20px] text-[#638888]">meeting_room</span>
+<p class="text-[#111818] dark:text-white text-sm font-medium">Ward: All</p>
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+<button class="flex h-11 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f4f4] dark:bg-[#2a3a3a] px-4 border border-transparent hover:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-[20px] text-[#638888]">stethoscope</span>
+<p class="text-[#111818] dark:text-white text-sm font-medium">Condition: All</p>
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+<button class="flex h-11 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#f0f4f4] dark:bg-[#2a3a3a] px-4 border border-transparent hover:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-[20px] text-[#638888]">clinical_notes</span>
+<p class="text-[#111818] dark:text-white text-sm font-medium">Attending: All</p>
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+<button class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#f0f4f4] dark:bg-[#2a3a3a] border border-transparent hover:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-[#111818] dark:text-white">filter_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Patient Table -->
+<div class="bg-white dark:bg-[#1a2a2a] rounded-xl border border-[#dce5e5] dark:border-[#2a3a3a] shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-[#223333] border-b border-[#dce5e5] dark:border-[#2a3a3a]">
+<th class="px-6 py-4 text-[#111818] dark:text-white text-xs font-bold uppercase tracking-wider">Patient Name / ID</th>
+<th class="px-6 py-4 text-[#111818] dark:text-white text-xs font-bold uppercase tracking-wider">Bed / Room</th>
+<th class="px-6 py-4 text-[#111818] dark:text-white text-xs font-bold uppercase tracking-wider">Primary Diagnosis</th>
+<th class="px-6 py-4 text-[#111818] dark:text-white text-xs font-bold uppercase tracking-wider text-center">Vitals Status</th>
+<th class="px-6 py-4 text-[#111818] dark:text-white text-xs font-bold uppercase tracking-wider text-right">Quick Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dce5e5] dark:divide-[#2a3a3a]">
+<!-- Row 1 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-[#111818] dark:text-white">John Doe</span>
+<span class="text-xs text-[#638888]">PT-92384</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Room 202 - Bed A</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Acute Hypertension</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-status-stable/10 text-status-stable border border-status-stable/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-stable mr-2"></span>
+                                                Stable
+                                            </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="View Vitals">
+<span class="material-symbols-outlined">monitoring</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="Message Patient">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="Add Note">
+<span class="material-symbols-outlined">note_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-[#111818] dark:text-white">Jane Smith</span>
+<span class="text-xs text-[#638888]">PT-88120</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Room 215 - Bed B</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Post-Op Recovery (Cardiac)</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-status-critical/10 text-status-critical border border-status-critical/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-critical mr-2"></span>
+                                                Critical
+                                            </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">monitoring</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">note_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-[#111818] dark:text-white">Robert Brown</span>
+<span class="text-xs text-[#638888]">PT-44501</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Ward 4B - Bed 01</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Type 2 Diabetes / Renal</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-status-stable/10 text-status-stable border border-status-stable/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-stable mr-2"></span>
+                                                Stable
+                                            </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">monitoring</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">note_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-[#111818] dark:text-white">Emily Davis</span>
+<span class="text-xs text-[#638888]">PT-11209</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Room 305 - Bed A</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Pneumonia (Stage II)</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-status-guarded/10 text-status-guarded border border-status-guarded/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-guarded mr-2"></span>
+                                                Guarded
+                                            </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">monitoring</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">note_add</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-[#111818] dark:text-white">Michael Wilson</span>
+<span class="text-xs text-[#638888]">PT-33052</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Ward 4B - Bed 05</td>
+<td class="px-6 py-4 text-sm text-[#111818] dark:text-gray-300">Cardiac Arrhythmia</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-status-stable/10 text-status-stable border border-status-stable/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-stable mr-2"></span>
+                                                Stable
+                                            </span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">monitoring</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="p-2 text-[#638888] hover:text-primary hover:bg-primary/10 rounded-lg transition-all">
+<span class="material-symbols-outlined">note_add</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination/Summary Footer -->
+<div class="px-6 py-4 bg-gray-50 dark:bg-[#223333] flex items-center justify-between border-t border-[#dce5e5] dark:border-[#2a3a3a]">
+<p class="text-sm text-[#638888]">Showing <span class="font-bold text-[#111818] dark:text-white">5</span> of <span class="font-bold text-[#111818] dark:text-white">124</span> patients assigned to you</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded border border-[#dce5e5] dark:border-[#2a3a3a] bg-white dark:bg-[#1a2a2a] text-xs font-medium hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50" disabled="">
+                                Previous
+                            </button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-medium">2</button>
+<button class="w-8 h-8 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-medium">3</button>
+<span class="px-1">...</span>
+<button class="w-8 h-8 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-xs font-medium">25</button>
+</div>
+<button class="px-3 py-1 rounded border border-[#dce5e5] dark:border-[#2a3a3a] bg-white dark:bg-[#1a2a2a] text-xs font-medium hover:bg-gray-100 dark:hover:bg-gray-800">
+                                Next
+                            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

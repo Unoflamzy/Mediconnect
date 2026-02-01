@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MediConnect Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#144bb8",
+              "background-light": "#f6f6f8",
+              "background-dark": "#111621",
+            },
+            fontFamily: {
+              "display": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white antialiased font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-white dark:bg-gray-900 border-r border-[#dcdfe5] dark:border-gray-800 flex flex-col shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary size-10 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">medical_services</span>
+</div>
+<div>
+<h1 class="text-[#111318] dark:text-white text-lg font-bold leading-tight">MediConnect</h1>
+<p class="text-[#636f88] dark:text-gray-400 text-xs font-medium">Admin Console</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<p class="text-sm font-semibold">Dashboard</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#636f88] dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<p class="text-sm font-medium">User Management</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#636f88] dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-[24px]">bar_chart</span>
+<p class="text-sm font-medium">Reports</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#636f88] dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<p class="text-sm font-medium">System Settings</p>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#636f88] dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-[24px]">security</span>
+<p class="text-sm font-medium">Audit Logs</p>
+</div>
+</nav>
+<div class="p-4 border-t border-[#dcdfe5] dark:border-gray-800">
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200" data-alt="Administrator profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC2nu1waIq3XVd59RXJouIq8dmEwRH8WxIQWmn6pIGyL6LmMdrQh9F0sQ87G3O6ayd6hP2tktwkGgwLlNZpaenw3kgX4H1mEOUfnXJmh-auj_Cte3EHI5qP96kKt019oMh8ko6hb594wM9tQ_JbXW04NoGzwXOUGtzIfSYITpNbU72bgRI2NoXSbipP1Cubm6Xrskp-MPfuLO62vMRFuXbtPx2fPHwexw5vh2GzW-NCmTz4EUAdcAIkFbUNWXm3ExSBf3zM6_liX3E");'></div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Morgan</p>
+<p class="text-xs text-[#636f88] truncate">System Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="h-16 shrink-0 bg-white dark:bg-gray-900 border-b border-[#dcdfe5] dark:border-gray-800 px-8 flex items-center justify-between z-10">
+<div class="flex items-center gap-4 flex-1">
+<h2 class="text-lg font-bold text-[#111318] dark:text-white">System Overview</h2>
+<div class="max-w-md w-full ml-4">
+<label class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-gray-400">search</span>
+<input class="w-full bg-background-light dark:bg-gray-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary focus:outline-none" placeholder="Search patients, doctors, or reports..." type="text"/>
+</label>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg bg-background-light dark:bg-gray-800 text-[#111318] dark:text-gray-300 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 size-2 bg-red-500 rounded-full border-2 border-white dark:border-gray-900"></span>
+</button>
+<button class="p-2 rounded-lg bg-background-light dark:bg-gray-800 text-[#111318] dark:text-gray-300">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-[1400px] mx-auto space-y-8">
+<!-- Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-[#dcdfe5] dark:border-gray-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-[#636f88] dark:text-gray-400 text-sm font-semibold uppercase tracking-wider">Total Active Users</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">person</span>
+</div>
+<div class="flex items-end gap-3">
+<p class="text-3xl font-bold leading-none">12,450</p>
+<p class="text-[#07883b] text-sm font-bold flex items-center mb-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                    +5.2%
+                                </p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-[#dcdfe5] dark:border-gray-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-[#636f88] dark:text-gray-400 text-sm font-semibold uppercase tracking-wider">Appointments Today</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">event_available</span>
+</div>
+<div class="flex items-end gap-3">
+<p class="text-3xl font-bold leading-none">432</p>
+<p class="text-[#07883b] text-sm font-bold flex items-center mb-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                    +12.0%
+                                </p>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-900 rounded-xl p-6 border border-[#dcdfe5] dark:border-gray-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<p class="text-[#636f88] dark:text-gray-400 text-sm font-semibold uppercase tracking-wider">Monthly Consultations</p>
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">medical_information</span>
+</div>
+<div class="flex items-end gap-3">
+<p class="text-3xl font-bold leading-none">8,902</p>
+<p class="text-[#07883b] text-sm font-bold flex items-center mb-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                    +8.5%
+                                </p>
+</div>
+</div>
+</div>
+<!-- Main Charts Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Primary Charts -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Line Chart: System Usage -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-[#dcdfe5] dark:border-gray-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-base font-bold text-[#111318] dark:text-white">System Usage</h3>
+<p class="text-sm text-[#636f88] dark:text-gray-400">Real-time action frequency over 24h</p>
+</div>
+<div class="flex items-center gap-2">
+<p class="text-2xl font-bold">1.2M</p>
+<span class="text-[#07883b] text-xs font-bold">+14%</span>
+</div>
+</div>
+<div class="h-[250px] w-full mt-4">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 200">
+<defs>
+<lineargradient id="gradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#144bb8" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#144bb8" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,150 Q50,140 100,160 T200,130 T300,145 T400,100 T500,120 T600,60 T700,80 T800,40" fill="transparent" stroke="#144bb8" stroke-width="3"></path>
+<path d="M0,150 Q50,140 100,160 T200,130 T300,145 T400,100 T500,120 T600,60 T700,80 T800,40 V200 H0 Z" fill="url(#gradient)"></path>
+</svg>
+<div class="flex justify-between text-xs text-gray-400 font-bold mt-4 px-2">
+<span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>23:59</span>
+</div>
+</div>
+</div>
+<!-- Bar Chart: Consultation Volume -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-[#dcdfe5] dark:border-gray-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-base font-bold text-[#111318] dark:text-white">Consultation Volume</h3>
+<p class="text-sm text-[#636f88] dark:text-gray-400">Comparison of daily activity</p>
+</div>
+<select class="bg-background-light dark:bg-gray-800 border-none rounded-lg text-xs font-bold py-1.5 px-3">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<div class="grid grid-cols-7 gap-4 items-end h-[180px] px-2">
+<div class="space-y-2 flex flex-col items-center">
+<div class="bg-[#f0f2f4] dark:bg-gray-800 rounded-t-lg w-full h-[60px]"></div>
+<span class="text-[10px] font-bold text-gray-400">MON</span>
+</div>
+<div class="space-y-2 flex flex-col items-center">
+<div class="bg-[#f0f2f4] dark:bg-gray-800 rounded-t-lg w-full h-[120px]"></div>
+<span class="text-[10px] font-bold text-gray-400">TUE</span>
+</div>
+<div class="space-y-2 flex flex-col items-center">
+<div class="bg-primary/80 rounded-t-lg w-full h-[160px]"></div>
+<span class="text-[10px] font-bold text-primary">WED</span>
+</div>
+<div class="space-y-2 flex flex-col items-center">
+<div class="bg-[#f0f2f4] dark:bg-gray-800 rounded-t-lg w-full h-[90px]"></div>
+<span class="text-[10px] font-bold text-gray-400">THU</span>
+</div>
+<div class="space-y-2 flex flex-col items-center">
+<div class="bg-[#f0f2f4] dark:bg-gray-800 rounded-t-lg w-full h-[140px]"></div>
+<span class="text-[10px] font-bold text-gray-400">FRI</span>
+</div>
+<div class="space-y-2 flex flex-col items-center">
+<div class="bg-[#f0f2f4] dark:bg-gray-800 rounded-t-lg w-full h-[70px]"></div>
+<span class="text-[10px] font-bold text-gray-400">SAT</span>
+</div>
+<div class="space-y-2 flex flex-col items-center">
+<div class="bg-[#f0f2f4] dark:bg-gray-800 rounded-t-lg w-full h-[40px]"></div>
+<span class="text-[10px] font-bold text-gray-400">SUN</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Recent Activity & Notifications -->
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-[#dcdfe5] dark:border-gray-800 p-6 shadow-sm h-full flex flex-col">
+<h3 class="text-base font-bold text-[#111318] dark:text-white mb-6">Recent Activity</h3>
+<div class="space-y-6 flex-1">
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="shrink-0 size-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">verified</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold">New Doctor Verified</p>
+<p class="text-xs text-[#636f88] dark:text-gray-400">Dr. Sarah Jenkins has been approved for practice.</p>
+<p class="text-[10px] text-gray-400 mt-1 uppercase font-bold tracking-tight">2 mins ago</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="shrink-0 size-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">storage</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold">Maintenance Complete</p>
+<p class="text-xs text-[#636f88] dark:text-gray-400">Server Node 4 routine updates finalized successfully.</p>
+<p class="text-[10px] text-gray-400 mt-1 uppercase font-bold tracking-tight">45 mins ago</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="shrink-0 size-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">person_add</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold">Peak Registration</p>
+<p class="text-xs text-[#636f88] dark:text-gray-400">142 new user signups recorded in the last 4 hours.</p>
+<p class="text-[10px] text-gray-400 mt-1 uppercase font-bold tracking-tight">2 hours ago</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="shrink-0 size-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">warning</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold">API Latency Spike</p>
+<p class="text-xs text-[#636f88] dark:text-gray-400">Detected 250ms latency in North Region API endpoints.</p>
+<p class="text-[10px] text-gray-400 mt-1 uppercase font-bold tracking-tight">5 hours ago</p>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="flex gap-4">
+<div class="shrink-0 size-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">description</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold">Report Generated</p>
+<p class="text-xs text-[#636f88] dark:text-gray-400">Monthly HIPAA compliance audit report is ready.</p>
+<p class="text-[10px] text-gray-400 mt-1 uppercase font-bold tracking-tight">Yesterday</p>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full py-3 text-sm font-bold text-primary border border-primary/20 bg-primary/5 rounded-lg hover:bg-primary/10 transition-colors">
+                                    View Full Event Log
+                                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Server Nodes Status -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-[#dcdfe5] dark:border-gray-800 overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-[#dcdfe5] dark:border-gray-800 flex items-center justify-between">
+<h3 class="text-base font-bold text-[#111318] dark:text-white">Active Server Clusters</h3>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="size-2 bg-[#07883b] rounded-full"></span>
+<span class="text-xs font-bold text-gray-500 uppercase">12 Stable</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 bg-orange-500 rounded-full"></span>
+<span class="text-xs font-bold text-gray-500 uppercase">1 Warning</span>
+</div>
+</div>
+</div>
+<div class="divide-y divide-[#dcdfe5] dark:divide-gray-800">
+<div class="px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-gray-400">dns</span>
+<div>
+<p class="text-sm font-bold">Node-US-East-01</p>
+<p class="text-xs text-gray-400">Primary Database Mirror</p>
+</div>
+</div>
+<div class="flex items-center gap-12">
+<div class="text-center">
+<p class="text-xs text-gray-400 uppercase font-bold">CPU Load</p>
+<p class="text-sm font-bold">24%</p>
+</div>
+<div class="text-center">
+<p class="text-xs text-gray-400 uppercase font-bold">Memory</p>
+<p class="text-sm font-bold">8.4GB / 16GB</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">Online</span>
+</div>
+</div>
+<div class="px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-gray-400">dns</span>
+<div>
+<p class="text-sm font-bold">Node-EU-West-03</p>
+<p class="text-xs text-gray-400">Video WebRTC Gateway</p>
+</div>
+</div>
+<div class="flex items-center gap-12">
+<div class="text-center">
+<p class="text-xs text-gray-400 uppercase font-bold">CPU Load</p>
+<p class="text-sm font-bold">68%</p>
+</div>
+<div class="text-center">
+<p class="text-xs text-gray-400 uppercase font-bold">Memory</p>
+<p class="text-sm font-bold">14.1GB / 16GB</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">Heavy Load</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
